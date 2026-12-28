@@ -10,7 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Panduan Umrah">
-<meta name="theme-color" content="#15130f">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1218">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
@@ -19,11 +21,11 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:72px;scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;overscroll-behavior-y:none;scroll-padding-top:72px;scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
-header.bar{padding:max(14px,env(safe-area-inset-top,0px)) max(5vw,16px) 6px}
+header.bar{padding:max(14px,env(safe-area-inset-top,0px)) max(5vw,16px,env(safe-area-inset-right,0px)) 6px max(5vw,16px,env(safe-area-inset-left,0px))}
 body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 h1{font-size:clamp(26px,4vw,36px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.01em}
 h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 12px}
@@ -41,6 +43,9 @@ p{margin:0 0 10px}
 .hint{color:var(--mut);font-size:14px;margin:6px 0 0;text-align:center}
 #guide .opts{margin-top:8px}
 button,select{font-family:inherit}
+button,summary,.tabs{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button:active{opacity:.75}
+#inst{margin:10px max(5vw,16px) 0;display:flex;gap:12px;align-items:center}#inst p{margin:0;flex:1}#inst button{min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .stage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start;padding-top:12px}
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
@@ -281,7 +286,9 @@ footer p{max-width:90ch}
 <li>GPS ponsel biasanya meleset 5 sampai 20 m di area terbuka, dan bisa lebih dari 30 m di lantai beratap, basement, atau dekat bangunan tinggi. Jarak jamaah ke Ka'bah saat tawaf di mataf sering hanya 10 sampai 40 m, jadi meleset sedikit saja sudah berpengaruh.</li>
 <li>Hitungan dimulai sendiri saat GPS melihat Anda melewati garis Hajar Aswad, lalu bertambah setiap satu keliling penuh, dengan bunyi pendek. Biarkan layar menyala dan ponsel tidak terkunci, karena hitungan berhenti bila aplikasi ditutup atau layar mati.</li>
 <li>Bila hitungan GPS terasa meleset, tekan tombol besar saat melewati garis Hajar Aswad, atau "Batalkan 1 putaran". Tombol selalu menang atas GPS dan sekaligus mengkalibrasi ulang.</li>
-<li>Untuk memasang sebagai aplikasi di iPhone: buka di Safari, tekan Bagikan, lalu "Tambah ke Layar Utama". Setelah dibuka sekali, aplikasi tetap bisa dipakai tanpa internet.</li>
+<li>Untuk memasang sebagai aplikasi di iPhone: buka alamat ini di Safari, ketuk tombol Bagikan (kotak dengan panah ke atas), lalu pilih "Tambah ke Layar Utama" dan "Tambah". Buka aplikasi sekali dari ikonnya saat masih ada internet, dan izinkan lokasi saat diminta. Setelah itu aplikasi bisa dipakai tanpa internet.</li>
+<li>Aplikasi yang terpasang menyimpan datanya terpisah dari Safari. Pasang sebelum berangkat, jangan di tengah tawaf, karena hitungan di Safari tidak ikut pindah.</li>
+<li>Di iPhone tidak ada getar, dan bunyi penanda bisa tidak terdengar bila tombol senyap aktif. Lihat angka di layar. Selama tawaf, atur Kunci Otomatis ke "Tidak Pernah" di Pengaturan, Layar &amp; Kecerahan.</li>
 <li>Di lantai atas dan atap, sinyal lebih lemah. Andalkan tombol manual.</li>
 <li>Hitungan tersimpan di ponsel, jadi tidak hilang bila halaman tertutup. Bila ragu jumlah putaran, ambil yang lebih sedikit.</li>
 <li>Fitur lokasi tidak bisa berjalan di pratinjau claude.ai. Di sana halaman ini menjadi penghitung manual. GPS hanya aktif bila halaman dibuka langsung di browser ponsel melalui alamat https.</li>
@@ -486,6 +493,7 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h in TT)mod
 const KA={lat:21.422487,lon:39.826206},HA=105;
 const L={on:false,n:0,acc:0,gps:false,sLat:null,sLon:null,lastB:null,d:null,a:null,tap:0,msg:'',watch:null,pt:null,trail:[],qo:0,rel:null,auto:false,note:'',fix:0,good:0,autoAt:0,hid:0};
 let storeErr='',wl=null,wlFail=false,rsT=0;
+const iosV=navigator.userAgent.match(/OS (\d+)_(\d+)/),wlBroken=navigator.standalone===true&&!!iosV&&(+iosV[1]<18||(+iosV[1]===18&&+iosV[2]<4));
 const say=t=>{const e=$('say');if(e&&e.textContent!==t)e.textContent=t};
 const gpsOk=()=>L.gps&&L.a!==null&&L.a<=40&&L.lastB!==null;
 function saveLoc(){try{localStorage.setItem('tawafLokasi',JSON.stringify({on:L.on,n:L.n,acc:L.acc,tap:L.tap}));storeErr=''}catch(e){storeErr='Hitungan tidak bisa disimpan di ponsel. Jangan tutup halaman ini.'}}
@@ -605,7 +613,7 @@ function renderLoc(){
   if(!L.on&&L.gps&&L.a>40)st=`Sinyal GPS lemah (akurasi sekitar ${L.a} m). Hitungan otomatis belum bisa mulai. Berdiri sejajar garis Hajar Aswad lalu tekan Mulai.`;
   if(L.on&&n<7&&!gpsOk())st+=' Tanpa GPS, urutan doa mengikuti perkiraan waktu.';
   if(L.note&&n<7)st+=' '+L.note;
-  if(wlFail&&L.on&&n<7)st+=' Layar tidak bisa dijaga tetap menyala. Atur kunci layar otomatis ponsel ke waktu terlama selama tawaf.';
+  if((wlFail||wlBroken)&&L.on&&n<7)st+=' Layar tidak bisa dijaga tetap menyala. Atur kunci layar otomatis ponsel ke waktu terlama selama tawaf.';
   if(storeErr)st+=' '+storeErr;
   $('locSt').textContent=st;
   const o=locRead(),id=o.t+o.ph+(o.p.length);
@@ -627,13 +635,29 @@ function frame(now){
   requestAnimationFrame(frame);
 }
 
+function installHint(){
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const inst=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  if(!ios||inst||L.on||location.protocol!=='https:')return;
+  try{if(localStorage.getItem('puHint'))return}catch(e){}
+  const inApp=/FBAN|FBAV|FB_IAB|Instagram|Line\/|MicroMessenger|TikTok|musical_ly|GSA\//.test(ua)||!/Safari\//.test(ua),other=/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+  const d=document.createElement('div');d.className='gps';d.id='inst';
+  const p=document.createElement('p');p.textContent=(inApp?'Untuk memasang aplikasi ini di iPhone, buka dulu halaman ini di Safari.':other?'Pasang di iPhone: ketuk tombol Bagikan, lalu "Tambah ke Layar Utama". Jika tidak ada, buka halaman ini di Safari.':'Pasang di iPhone: ketuk tombol Bagikan di bawah layar, lalu "Tambah ke Layar Utama".')+' Lalu buka sekali dari ikonnya saat ada internet.';
+  const b=document.createElement('button');b.type='button';b.textContent='Mengerti';
+  b.onclick=()=>{d.remove();try{localStorage.setItem('puHint','1')}catch(e){}};
+  d.append(p,b);document.querySelector('header.bar').after(d);
+}
 function start(d){
   if(d&&typeof d==='object')for(const k of ['mode','tT','tS','speed','male','lat','mean'])if(k in d)S[k]=d[k];
   const h=location.hash.slice(1);if(h in TT)S.mode=h;
   const app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true,top=(()=>{try{return window.top===window}catch(e){return false}})();
   if(!(h in TT)&&(app||(top&&location.protocol==='https:')))S.mode='lokasi';
   loadLoc();if(L.on||(top&&location.protocol==='https:'&&S.mode==='lokasi'))startGps();
-  if(top&&location.protocol==='https:'&&'serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+  if(top&&location.protocol==='https:'&&'serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').catch(()=>{});
+    navigator.serviceWorker.ready.then(async()=>{try{const u=document.querySelector('link[rel=stylesheet][href*="fonts.googleapis"]').href,c=await caches.open('tawaf-v7');
+      if(await c.match(u))return;const t=await(await fetch(u)).text();await c.put(u,new Response(t,{headers:{'Content-Type':'text/css'}}));
+      await Promise.all([...t.matchAll(/url\((https:[^)]+)\)/g)].map(m=>c.add(m[1]).catch(()=>{})))}catch(e){}})}catch(e){}
+  if(top)installHint();
   $('oMale').checked=S.male;$('oLat').checked=S.lat;$('oMean').checked=S.mean;$('spd').value=String(S.speed);
   buildT();buildS();S.tT=Math.min(S.tT,totT);S.tS=Math.min(S.tS,totS);
   const m=S.mode;S.mode='sai';moveCrowd(0);S.mode='tawaf';moveCrowd(0);S.mode=m;
