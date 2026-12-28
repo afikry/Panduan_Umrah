@@ -15,11 +15,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1218);--ink:light-dark(#1a1916,#eceae4);--mut:light-dark(#5f5b52,#a9a69d);--gold:light-dark(#94650a,#e2b558);--grn:light-dark(#0d7a44,#45c985);--floor:light-dark(#ece9e2,#1c212b);--ring:light-dark(#dcd8ce,#2b323f);--card:light-dark(#ffffff,#171b23);--line:light-dark(#e2ded4,#2a303b);--dot:light-dark(#ffffff,#e6e3da);--dotl:light-dark(#aca697,#5d6372);--rock:light-dark(#9a8b76,#6f6455)}
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#0f1218);--ink:light-dark(#1a1916,#eceae4);--mut:light-dark(#5f5b52,#a9a69d);--gold:light-dark(#94650a,#e2b558);--grn:light-dark(#0b6e3d,#45c985);--floor:light-dark(#ece9e2,#1c212b);--ring:light-dark(#dcd8ce,#2b323f);--card:light-dark(#ffffff,#171b23);--line:light-dark(#e2ded4,#2a303b);--dot:light-dark(#ffffff,#e6e3da);--dotl:light-dark(#aca697,#5d6372);--rock:light-dark(#9a8b76,#6f6455)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;scroll-padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1240px;margin:0 auto}
@@ -33,8 +33,8 @@ p{margin:0 0 10px}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600;font-size:13px;font-family:inherit;padding:6px 4px;border:0;border-radius:12px;background:none;color:var(--mut);cursor:pointer;min-height:56px}
 .tabs svg{width:24px;height:24px;fill:currentColor}
-.tabs button[aria-selected=true]{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
-.dots{display:flex;gap:6px;margin:12px 0}.dots i{flex:1;height:10px;border-radius:5px;background:var(--line)}.dots i.done{background:var(--gold)}.dots i.now{background:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.tabs button[aria-current=page]{color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.dots{display:flex;gap:6px;margin:12px 0}.dots i{flex:1;height:14px;border-radius:7px;border:2px solid var(--mut)}.dots i.done{background:var(--gold);border-color:var(--gold)}.dots i.now{background:var(--card);border:4px solid var(--gold)}
 #lw1{font-size:22px;font-weight:800}
 #slotLoc svg{max-height:46vh;margin:0 auto;width:auto;max-width:100%}
 .lB .ctrl{margin-bottom:10px}
@@ -49,7 +49,14 @@ button,select{font-family:inherit}
 @keyframes pulse{0%{transform:scale(.7);opacity:.45}100%{transform:scale(1.7);opacity:0}}
 .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
-#floorImg{opacity:light-dark(.9,.14)}
+#floorImg{opacity:.9}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #floorImg{opacity:.14}}
+:root[data-theme=dark] #floorImg{opacity:.14}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@supports not (color:light-dark(#000,#fff)){
+:root{--bg:#fbfaf7;--ink:#1a1916;--mut:#5f5b52;--gold:#94650a;--grn:#0b6e3d;--floor:#ece9e2;--ring:#dcd8ce;--card:#fff;--line:#e2ded4;--dot:#fff;--dotl:#aca697;--rock:#9a8b76}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1218;--ink:#eceae4;--mut:#a9a69d;--gold:#e2b558;--grn:#45c985;--floor:#1c212b;--ring:#2b323f;--card:#171b23;--line:#2a303b;--dot:#e6e3da;--dotl:#5d6372;--rock:#6f6455}}
+}
 svg.map{width:100%;height:auto;display:block;border-radius:18px;background:var(--floor)}
 #svgT{max-height:68vh;aspect-ratio:1}
 .lb{font:600 20px "Plus Jakarta Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--floor);stroke-width:6px;stroke-linejoin:round}
@@ -101,7 +108,7 @@ body.nolat .lat,body.nomean .mean{display:none}
 @media(max-width:860px){.locg{grid-template-columns:minmax(0,1fr)}}
 .gps{border-radius:14px;padding:12px 14px;background:var(--floor);font-size:15px;margin-bottom:12px}
 .gps b{color:var(--gold)}
-button.big{width:100%;min-height:72px;border-radius:16px;border:0;background:var(--gold);color:#fff;font-weight:800;font-size:19px;font-family:inherit;cursor:pointer;margin:6px 0 10px;padding:10px 16px}
+button.big{width:100%;min-height:88px;border-radius:16px;border:0;background:var(--gold);color:var(--bg);font-weight:800;font-size:20px;font-family:inherit;cursor:pointer;margin:6px 0 10px;padding:10px 16px}
 .loc .ctrl button{flex:1 1 auto}
 details{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -112,12 +119,13 @@ footer p{max-width:90ch}
 </head>
 <body>
 <header class="bar"><div class="wrap"><h1 id="hT">Hitung tawaf</h1></div></header>
-<nav class="tabs" role="tablist" aria-label="Menu aplikasi">
-<button id="tab-lokasi" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.5 17.5 12 12 17.5 6.5 12z"/></svg>Hitung</button>
-<button id="tab-tawaf" role="tab" aria-selected="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V8l5-4-5-4z" transform="translate(0 2) scale(.92)"/></svg>Tawaf</button>
-<button id="tab-sai" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M2 20c1-6 3-9 5-9s3 4 4 9zM13 20c1-6 3-9 5-9s3 4 4 9z"/><path d="M6 6h12M15 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sa'i</button>
-<button id="tab-panduan" role="tab" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Panduan</button>
+<nav class="tabs" aria-label="Menu aplikasi">
+<button id="tab-lokasi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.5 17.5 12 12 17.5 6.5 12z"/></svg>Hitung</button>
+<button id="tab-tawaf" aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-2a7 7 0 1 1-7-7V8l5-4-5-4z" transform="translate(0 2) scale(.92)"/></svg>Tawaf</button>
+<button id="tab-sai"><svg viewBox="0 0 24 24"><path d="M2 20c1-6 3-9 5-9s3 4 4 9zM13 20c1-6 3-9 5-9s3 4 4 9z"/><path d="M6 6h12M15 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Sa'i</button>
+<button id="tab-panduan"><svg viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Panduan</button>
 </nav>
+<div id="say" class="sr" role="status"></div>
 
 <main class="band stage wrap" id="stage">
 <section>
@@ -187,7 +195,7 @@ footer p{max-width:90ch}
 <input type="range" id="scrub" min="0" max="100" step="0.1" value="0" aria-label="Posisi simulasi">
 </section>
 
-<aside class="read" aria-live="polite">
+<aside class="read">
 <p class="ph" id="rPh"></p>
 <h2 id="rT"></h2>
 <p class="how" id="rHow"></p>
@@ -209,7 +217,7 @@ footer p{max-width:90ch}
 <button class="big" id="lSai" style="background:var(--ink);color:var(--bg)" hidden>Lanjut ke simulasi sa'i</button>
 
 </div>
-<aside class="read" id="lRead" aria-live="polite"></aside>
+<aside class="read" id="lRead"></aside>
 <div class="lB">
 <div class="ctrl" id="lNav"><button id="lPrevD">Doa sebelumnya</button><button id="lNextD">Doa berikutnya</button></div>
 <div class="gps" id="locSt">Berdiri sejajar garis Hajar Aswad (lampu hijau di dinding), lalu tekan Mulai.</div>
@@ -420,15 +428,18 @@ function laps(cur,n){
   const sai=S.mode==='sai';let doneN=cur>=0?cur:-1-cur,now=cur>=0?cur:-1;
   const k=S.mode+cur;if(k===lapKey)return;lapKey=k;
   let h=`<small>${sai?'Lintasan':'Putaran'}</small>`;
-  for(let i=0;i<n;i++)h+=`<button data-lap="${i}" class="${i<doneN?'done':''} ${i===now?'now':''}" aria-label="${sai?'Lintasan':'Putaran'} ${i+1}">${i+1}</button>`;
+  for(let i=0;i<n;i++)h+=`<button data-lap="${i}" class="${i<doneN?'done':''} ${i===now?'now':''}" ${i===now?'aria-current="step"':''} aria-label="${sai?'Lintasan':'Putaran'} ${i+1}${i<doneN?', selesai':''}">${i+1}</button>`;
   h+=`<button data-lap="${n}" class="${cur===n?'now':''}" style="padding:0 14px">${sai?'Tahallul':'Shalat dan zamzam'}</button>`;
+  const f=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#laps button');const fl=f?f.dataset.lap:null;
   $('laps').innerHTML=h;
+  if(fl!=null){const b=$('laps').querySelector(`[data-lap="${fl}"]`);if(b)b.focus({preventScroll:true})}
 }
 const TT={lokasi:'Hitung tawaf',tawaf:'Simulasi tawaf',sai:'Simulasi sa\'i',panduan:'Panduan umrah'};
 function render(){
   const lok=S.mode==='lokasi',pan=S.mode==='panduan';
   $('stage').toggleAttribute('hidden',lok||pan);$('loc').toggleAttribute('hidden',!lok);$('guide').toggleAttribute('hidden',!pan);
-  for(const m in TT)$('tab-'+m).setAttribute('aria-selected',S.mode===m);
+  for(const m in TT){const b=$('tab-'+m);S.mode===m?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
+  try{document.title=TT[S.mode]+' - Panduan Umrah'}catch(e){}
   $('hT').textContent=TT[S.mode];
   document.body.classList.toggle('nolat',!S.lat);document.body.classList.toggle('nomean',!S.mean);
   const sv=$('svgT'),slot=$(lok?'slotLoc':'slotSim');if(sv.parentNode!==slot)slot.appendChild(sv);
@@ -467,53 +478,75 @@ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const m=b.datas
   const t=b.dataset.t;if(m==='tawaf')S.tT=t==='maqam'?segT[7].t0+.02:0;else S.tS=t==='end'?segS[segS.length-1].t0+.02:0;
   S.play=!reduce;render();try{scrollTo(0,0)}catch(e){}});
 addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)&&e.target.type!=='range')return;
+  if((S.mode!=='tawaf'&&S.mode!=='sai')||e.target.tagName==='SUMMARY')return;
   if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('bPlay').click()}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h in TT)mode(h)});
 
 /* ---------- Hitung di lokasi ---------- */
 const KA={lat:21.422487,lon:39.826206},HA=105;
-const L={on:false,n:0,acc:0,gps:false,sLat:null,sLon:null,lastB:null,d:null,a:null,tap:0,msg:'',watch:null,pt:null,trail:[],qo:0,rel:null,auto:false};
-function saveLoc(){try{localStorage.setItem('tawafLokasi',JSON.stringify({on:L.on,n:L.n,acc:L.acc,tap:L.tap}))}catch(e){}}
-function loadLoc(){try{const o=JSON.parse(localStorage.getItem('tawafLokasi')||'null');if(o&&Date.now()-(+o.tap||0)<6*3600e3){L.on=!!o.on;L.n=o.n|0;L.acc=+o.acc||0;L.tap=+o.tap||0}}catch(e){}}
+const L={on:false,n:0,acc:0,gps:false,sLat:null,sLon:null,lastB:null,d:null,a:null,tap:0,msg:'',watch:null,pt:null,trail:[],qo:0,rel:null,auto:false,note:'',fix:0,good:0,autoAt:0,hid:0};
+let storeErr='',wl=null,wlFail=false,rsT=0;
+const say=t=>{const e=$('say');if(e&&e.textContent!==t)e.textContent=t};
+const gpsOk=()=>L.gps&&L.a!==null&&L.a<=40&&L.lastB!==null;
+function saveLoc(){try{localStorage.setItem('tawafLokasi',JSON.stringify({on:L.on,n:L.n,acc:L.acc,tap:L.tap}));storeErr=''}catch(e){storeErr='Hitungan tidak bisa disimpan di ponsel. Jangan tutup halaman ini.'}}
+function loadLoc(){try{const o=JSON.parse(localStorage.getItem('tawafLokasi')||'null');if(o&&Date.now()-(+o.tap||0)<6*3600e3){L.on=!!o.on;L.n=Math.max(0,Math.min(7,o.n|0));L.acc=+o.acc||0;L.tap=+o.tap||0;
+  if(L.on&&L.n<7&&Date.now()-L.tap>120000){const m=Math.round((Date.now()-L.tap)/60000);L.note=`Melanjutkan hitungan tersimpan dari ${m} menit lalu (${L.n} putaran selesai). Jika ini tawaf baru, tekan "Ulang dari nol".`}}}catch(e){storeErr='Hitungan sebelumnya tidak bisa dibaca. Periksa jumlah putaran Anda.'}}
 function geo(la,lo){const k=Math.PI/180,x=(lo-KA.lon)*k*Math.cos(KA.lat*k)*6371000,y=(la-KA.lat)*k*6371000;return {d:Math.hypot(x,y),b:(Math.atan2(x,y)/k+360)%360}}
 function onPos(p){
-  const c=p.coords;L.gps=true;L.a=Math.round(c.accuracy);
-  const w=c.accuracy<12?.5:c.accuracy<=40?.3:.15;
+  const c=p.coords,now=Date.now();L.gps=true;L.a=Math.round(c.accuracy);L.fix=now;
+  if(c.accuracy>40){const r=geo(c.latitude,c.longitude);L.d=Math.round(r.d);L.pt={x:r.d*Math.sin(r.b*Math.PI/180),y:r.d*Math.cos(r.b*Math.PI/180)};
+    L.msg='Sinyal GPS lemah. Hitungan otomatis berhenti sementara; pakai tombol.';renderLoc();return}
+  if(now-L.good>10000)L.sLat=null;
+  L.good=now;L.msg='';
+  const w=c.accuracy<12?.5:.3;
   if(L.sLat===null){L.sLat=c.latitude;L.sLon=c.longitude}else{L.sLat+=w*(c.latitude-L.sLat);L.sLon+=w*(c.longitude-L.sLon)}
   const g=geo(L.sLat,L.sLon);L.d=Math.round(g.d);L.pt={x:g.d*Math.sin(g.b*Math.PI/180),y:g.d*Math.cos(g.b*Math.PI/180)};
   L.trail.push(L.pt);if(L.trail.length>90)L.trail.shift();
-  if(c.accuracy>40){L.msg='Sinyal GPS lemah. Hitungan otomatis berhenti sementara; pakai tombol.';renderLoc();return}
   if(g.d>400){L.msg='Posisi Anda jauh dari Ka\'bah. Hitungan otomatis aktif setelah Anda berada di area tawaf.';L.lastB=null;L.rel=null;renderLoc();return}
   if(g.d<6){renderLoc();return}
   const rel=((HA-g.b)%360+360)%360;
-  if(!L.on&&g.d<150&&(L.rel===null?(rel<20||rel>345):(L.rel>270&&rel<90))){L.on=true;L.auto=true;L.n=0;L.acc=rel<180?rel:0;L.qo=0;L.tap=Date.now();L.lastB=g.b;buzz()}
+  if(!L.on&&g.d<150&&(L.rel===null?(rel<20||rel>345):(L.rel>270&&rel<90))){L.on=true;L.auto=true;L.n=0;L.acc=rel<180?rel:rel-360;L.qo=0;L.tap=L.autoAt=now;L.note='';L.lastB=g.b;buzz()}
   L.rel=rel;
   if(L.on&&L.n<7&&L.lastB!==null){let dl=L.lastB-g.b;dl=((dl+540)%360)-180;
     if(Math.abs(dl)<45){L.acc+=dl;
-      if(L.acc>=360){L.n++;L.acc-=360;buzz();if(L.n>=7)L.acc=0}
-      if(L.acc<-40){L.msg='Arah putaran tampak terbalik. Pastikan Ka\'bah di sebelah kiri.';L.acc=-40}else L.msg=''}}
+      if(L.acc>=360){L.n++;L.acc-=360;L.qo=0;L.tap=L.autoAt=now;L.note='';buzz();if(L.n>=7)L.acc=0}
+      if(L.acc<-40){L.msg='Arah putaran tampak terbalik. Pastikan Ka\'bah di sebelah kiri.';L.acc=-40}}
+    else L.note='Ada bagian putaran yang tidak terekam GPS. Periksa hitungan, dan tekan tombol besar di garis Hajar Aswad bila perlu.'}
   L.lastB=g.b;saveLoc();renderLoc();
 }
-function onErr(e){L.gps=false;L.msg=e&&e.code===1?'Lokasi tidak diizinkan di sini, jadi halaman ini menjadi penghitung manual. Tekan tombol besar setiap melewati garis Hajar Aswad.':'GPS belum tersedia. Pakai tombol manual.';renderLoc()}
-function startGps(){if(L.watch!==null&&L.gps)return;if(L.watch!==null){try{navigator.geolocation.clearWatch(L.watch)}catch(e){}L.watch=null}try{if(!navigator.geolocation)return onErr();L.watch=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000})}catch(e){onErr()}
-  try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}}
+function onErr(e){L.gps=false;L.lastB=null;L.msg=e&&e.code===1?'Lokasi tidak diizinkan di sini, jadi halaman ini menjadi penghitung manual. Tekan tombol besar setiap melewati garis Hajar Aswad. Untuk memakai GPS, izinkan lokasi bagi situs ini di pengaturan ponsel lalu buka ulang.':'GPS belum tersedia. Pakai tombol manual.';renderLoc()}
+async function keepAwake(){if(wl&&!wl.released)return;try{if(!navigator.wakeLock)throw 0;wl=await navigator.wakeLock.request('screen');wlFail=false}catch(e){wlFail=!document.hidden}}
+function startGps(){keepAwake();if(L.watch!==null&&L.gps)return;if(L.watch!==null){try{navigator.geolocation.clearWatch(L.watch)}catch(e){}L.watch=null}try{if(!navigator.geolocation)return onErr();L.watch=navigator.geolocation.watchPosition(onPos,onErr,{enableHighAccuracy:true,maximumAge:0,timeout:20000})}catch(e){onErr()}}
 let actx=null;
+function unlock(){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state!=='running'){const r=actx.resume();if(r&&r.catch)r.catch(()=>{})}}catch(e){}}
 function buzz(){try{navigator.vibrate?.(200)}catch(e){}
-  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.25)}catch(e){}
-  try{const r=$('svgT');r.style.transition='none';r.style.transform='scale(1.08)';setTimeout(()=>{r.style.transition='transform .5s';r.style.transform=''},60)}catch(e){}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&L.watch!==null)try{navigator.wakeLock?.request('screen').catch(()=>{})}catch(e){}});
-addEventListener('pointerdown',()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume()}catch(e){}},{once:true});
-$('lTap').onclick=()=>{if(!L.on){L.on=true;L.n=0}else if(L.n<7){L.n++;buzz()}L.acc=0;L.qo=0;L.tap=Date.now();saveLoc();startGps();renderLoc()};
+  try{unlock();const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+.25)}catch(e){}
+  if(!reduce)try{const r=$('svgT');r.style.transition='none';r.style.transform='scale(1.08)';setTimeout(()=>{r.style.transition='transform .5s';r.style.transform=''},60)}catch(e){}}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){L.hid=Date.now();return}
+  if(L.on&&L.n<7&&L.hid&&Date.now()-L.hid>20000){L.lastB=null;L.note='Aplikasi sempat tertutup, jadi hitungan GPS terputus. Periksa jumlah putaran Anda.'}
+  if(L.watch!==null||L.on){L.gps=false;startGps()}
+  renderLoc()});
+['touchend','click'].forEach(t=>addEventListener(t,unlock,true));
+$('lTap').onclick=()=>{const now=Date.now();
+  if(!L.on){L.on=true;L.n=0;L.note=''}
+  else if(L.autoAt&&now-L.autoAt<45000)L.note=L.n?'Putaran '+L.n+' sudah dihitung otomatis, jadi tidak ditambah lagi.':'Hitungan sudah dimulai otomatis.';
+  else if(now-L.tap<3000)return;
+  else if(L.n<7){L.n++;L.note='';buzz()}
+  L.acc=0;L.qo=0;L.tap=now;L.autoAt=0;saveLoc();startGps();renderLoc()};
 $('lPrevD').onclick=()=>{const q=locQ();if(q>0){L.qo-=1;L.tap=Math.min(L.tap,Date.now()-12001)}renderLoc()};
 $('lNextD').onclick=()=>{if(locQ()<3){const fr=Date.now()-L.tap<12000&&L.acc<25&&L.qo===0;if(fr)L.tap=Date.now()-12001;else L.qo+=1}renderLoc()};
 $('lSai').onclick=()=>{setHash('sai');mode('sai');S.tS=0;S.play=!reduce;render()};
-$('lGps').onclick=()=>{L.msg='';startGps();renderLoc()};
-$('lUndo').onclick=()=>{if(L.n>0)L.n--;L.acc=0;L.qo=0;L.tap=Date.now();saveLoc();renderLoc()};
-$('lReset').onclick=()=>{L.on=false;L.n=0;L.acc=0;L.qo=0;L.tap=0;saveLoc();renderLoc()};
-function locBase(){return L.gps&&L.acc>0?(L.acc>=268?3:L.acc>=180?2:L.acc>=90?1:0):Math.min(3,Math.floor((Date.now()-L.tap)/45000))}
+$('lGps').onclick=()=>{L.msg='Mencari sinyal GPS. Ini bisa memakan waktu hingga 20 detik.';startGps();renderLoc()};
+$('lUndo').onclick=()=>{if(L.n>0)L.n--;L.acc=gpsOk()&&L.rel!==null?L.rel:0;L.qo=0;L.tap=Date.now();L.autoAt=0;L.note='';saveLoc();renderLoc()};
+$('lReset').onclick=()=>{const b=$('lReset');
+  if(L.on&&L.n>0&&!b.dataset.sure){b.dataset.sure='1';b.textContent='Ketuk lagi untuk menghapus hitungan';clearTimeout(rsT);rsT=setTimeout(()=>{delete b.dataset.sure;b.textContent='Ulang dari nol'},4000);return}
+  clearTimeout(rsT);delete b.dataset.sure;b.textContent='Ulang dari nol';
+  L.on=false;L.n=0;L.acc=0;L.qo=0;L.tap=0;L.autoAt=0;L.note='';L.rel=null;saveLoc();renderLoc()};
+function locBase(){return gpsOk()?(L.acc>=268?3:L.acc>=180?2:L.acc>=90?1:0):Math.min(3,Math.floor((Date.now()-L.tap)/45000))}
 function locQ(){return Math.max(0,Math.min(3,locBase()+L.qo))}
 const locFresh=()=>Date.now()-L.tap<12000&&L.acc<25&&L.qo===0;
-function locDeg(){if(!L.on)return 0;if(L.gps&&L.acc>0&&L.qo===0)return Math.min(359,L.acc);return locFresh()?3:[48,135,224,315][locQ()]}
+function locDeg(){if(!L.on)return 0;if(gpsOk()&&L.qo===0)return Math.max(0,Math.min(359,L.acc));return locFresh()?3:[48,135,224,315][locQ()]}
 let La=0,Lx=R,Ly=0;
 function animLoc(dt){
   const n=Math.min(7,L.n),done=L.on&&n>=7;
@@ -563,17 +596,27 @@ function renderLoc(){
   $('lw1').textContent=!L.on?'Siap memulai tawaf':n>=7?'Tawaf selesai':`Putaran ${n+1} dari 7`;
   $('lw2').textContent=!L.on?'':n>=7?'7 putaran':L.gps?'GPS aktif':'Manual';
   $('lDots').innerHTML=Array.from({length:7},(_,i)=>`<i class="${L.on&&i<n?'done':L.on&&i===n?'now':''}"></i>`).join('');
-  $('lHint').hidden=!L.on||n>=7||(L.gps&&L.acc>0);$('lSai').hidden=!(L.on&&n>=7);$('lTap').hidden=L.on&&n>=7;
+  $('lHint').hidden=!L.on||n>=7||gpsOk();
+  $('lDots').setAttribute('aria-label',(L.on?n:0)+' dari 7 putaran selesai');$('lSai').hidden=!(L.on&&n>=7);$('lTap').hidden=L.on&&n>=7;
   $('lTap').textContent=!L.on?'Mulai di garis Hajar Aswad':n>=7?'Tujuh putaran selesai':`Saya melewati garis Hajar Aswad (putaran ${n+1} selesai)`;
   $('lTap').disabled=L.on&&n>=7;$('lNav').hidden=!L.on||n>=7;
   let st=!L.on?(L.gps&&L.d!==null&&L.d<150?'Penghitung otomatis siap. Hitungan dimulai sendiri saat Anda melewati garis Hajar Aswad. Biarkan layar menyala.':L.gps?'Penghitung otomatis akan aktif saat Anda berada di area tawaf.':'Aktifkan GPS agar putaran terhitung sendiri, atau berdiri sejajar garis Hajar Aswad lalu tekan Mulai.'):n>=7?'Tawaf selesai. Lanjutkan shalat dua rakaat di belakang Maqam Ibrahim.':L.gps?(L.a===null?'GPS aktif, mencari posisi.':`GPS aktif, akurasi sekitar ${L.a} m`+(L.d!==null?`, ${L.d} m dari Ka'bah`:'')+`. Perkiraan putaran ini: ${Math.max(0,Math.round(L.acc/3.6))}%.`):'Mode manual. Tekan tombol besar setiap kali melewati garis Hajar Aswad.';
   if(!L.on&&L.gps&&L.d!==null)st+=` GPS aktif, akurasi sekitar ${L.a} m, ${L.d>1500?(L.d/1000).toFixed(1)+' km':L.d+' m'} dari Ka'bah.`;if(L.msg&&!L.gps&&n<7)st=(L.on?'':st+' ')+L.msg;else if(L.msg&&L.on&&n<7)st+=' '+L.msg;
+  if(!L.on&&L.gps&&L.a>40)st=`Sinyal GPS lemah (akurasi sekitar ${L.a} m). Hitungan otomatis belum bisa mulai. Berdiri sejajar garis Hajar Aswad lalu tekan Mulai.`;
+  if(L.on&&n<7&&!gpsOk())st+=' Tanpa GPS, urutan doa mengikuti perkiraan waktu.';
+  if(L.note&&n<7)st+=' '+L.note;
+  if(wlFail&&L.on&&n<7)st+=' Layar tidak bisa dijaga tetap menyala. Atur kunci layar otomatis ponsel ke waktu terlama selama tawaf.';
+  if(storeErr)st+=' '+storeErr;
   $('locSt').textContent=st;
-  const o=locRead(),id=o.t+o.ph+(o.p.length);if(id===locId)return;locId=id;
+  const o=locRead(),id=o.t+o.ph+(o.p.length);
+  say($('lw1').textContent+'. '+o.t);
+  if(id===locId)return;locId=id;
   $('lRead').innerHTML=`<p class="ph"></p><h2></h2><p class="how"></p>`+o.p.map(x=>`<div class="du"><p class="ar" lang="ar" dir="rtl">${x.ar}</p><p class="lat">${x.lat}</p><p class="mean">${x.id}</p></div>`).join('')+`<p class="src"></p>`;
   const q=s=>$('lRead').querySelector(s);q('.ph').textContent=o.ph;q('h2').textContent=o.t;q('.how').textContent=o.how;q('.src').textContent=o.src?'Sumber: '+o.src:'';
 }
-setInterval(()=>{if(S.mode==='lokasi')renderLoc()},3000);
+setInterval(()=>{
+  if(L.gps&&L.fix&&Date.now()-L.fix>15000&&!document.hidden){L.gps=false;L.lastB=null;L.msg='Sinyal GPS hilang, jadi hitungan otomatis berhenti. Tekan tombol besar setiap melewati garis Hajar Aswad.';if(L.on&&L.n<7)buzz();startGps()}
+  if(S.mode==='lokasi')renderLoc()},3000);
 
 /* ---------- Loop ---------- */
 let last=performance.now();
