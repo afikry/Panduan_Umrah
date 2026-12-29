@@ -1,5 +1,5 @@
 // Menyimpan halaman agar tetap bisa dibuka tanpa internet.
-const C='tawaf-v7';
+const C='tawaf-v8';
 const open=()=>caches.open(C);
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(open().then(c=>c.addAll(['./','index.html','manifest.json','icon-180.png','icon-192.png','icon-512.png'].map(u=>new Request(u,{cache:'reload'})))))});
 // Hanya menghapus cache lama milik aplikasi ini, bukan milik halaman lain di alamat yang sama.

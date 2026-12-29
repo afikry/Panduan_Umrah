@@ -32,7 +32,7 @@ h2{font-size:clamp(22px,3vw,30px);line-height:1.15;margin:0 0 12px}
 h3{margin:0 0 6px;font-size:18px}
 p{margin:0 0 10px}
 .lede{color:var(--mut);max-width:62ch;font-size:17px}
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left,0px)) calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
 .tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-weight:600;font-size:13px;font-family:inherit;padding:6px 4px;border:0;border-radius:12px;background:none;color:var(--mut);cursor:pointer;min-height:56px}
 .tabs svg{width:24px;height:24px;fill:currentColor}
 .tabs button[aria-current=page]{color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)}
@@ -78,7 +78,7 @@ svg.map{width:100%;height:auto;display:block;border-radius:18px;background:var(-
 .ctrl svg{width:18px;height:18px;fill:currentColor}
 .ctrl label{display:flex;align-items:center;gap:8px;color:var(--mut);margin-left:auto}
 select{font-size:16px;height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
-input[type=range]{width:100%;margin:14px 0 6px;accent-color:var(--gold);height:28px}
+input[type=range]{width:100%;margin:6px 0 0;accent-color:var(--gold);height:44px}
 .opts{display:flex;gap:6px 18px;flex-wrap:wrap}
 .opts label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
 .opts input{width:20px;height:20px;accent-color:var(--gold)}
@@ -86,6 +86,10 @@ input[type=range]{width:100%;margin:14px 0 6px;accent-color:var(--gold);height:2
 .ph{color:var(--gold);font-weight:600;margin-bottom:4px}
 .how{color:var(--mut)}
 .du{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.hear{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin:0 0 10px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:16px;cursor:pointer}
+.hear svg{width:20px;height:20px}
+.hear[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.hearNote{color:var(--mut);font-size:14px;margin:0 0 10px}
 .ar{font:400 clamp(26px,3.2vw,34px)/1.9 Amiri,"Traditional Arabic",serif;text-align:right;margin:0 0 8px;color:var(--ink)}
 .lat{font-style:italic;font-size:17px;margin-bottom:6px}
 .mean{color:var(--mut)}
@@ -120,6 +124,16 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 details li{margin-bottom:8px}
 footer{color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 footer p{max-width:90ch}
+/* iPhone: label peta tetap terbaca di layar sempit, tombol utama tetap terlihat di layar pendek, dan dua kolom saat ponsel mendatar */
+@media(max-width:480px){.lb{font-size:26px}.read{min-height:0}}
+@media(max-height:620px) and (orientation:portrait){#slotLoc svg{max-height:44vh}#lHint{display:none}header.bar{padding-bottom:0}}
+@media(orientation:landscape) and (max-height:500px){
+.stage,.locg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.locg>aside{grid-column:2;grid-row:1/3}.lB{grid-column:1}
+#slotLoc svg,#svgT{max-height:none}
+.lb{font-size:26px}.read{min-height:0}
+h1{font-size:22px}header.bar{padding-bottom:0}
+}
 </style>
 </head>
 <body>
@@ -161,8 +175,8 @@ footer p{max-width:90ch}
 <text class="lb" x="0" y="-86" text-anchor="middle" id="lbIraqi">Rukun Iraqi</text>
 <text class="lb" x="-86" y="30" text-anchor="end">Rukun Syami</text>
 <text class="lb" x="0" y="100" text-anchor="middle">Rukun Yamani</text>
-<text class="lb" x="-100" y="-104" text-anchor="middle">Hijr Ismail</text>
-<text class="lb" x="88" y="-84">Maqam Ibrahim</text>
+<text class="lb" x="-44" y="-130" text-anchor="end">Hijr Ismail</text>
+<text class="lb" x="96" y="-92">Maqam Ibrahim</text>
 <text class="lb m" x="0" y="6" text-anchor="middle" fill="#fff" style="fill:#e9e4d6;stroke:none">Ka'bah</text>
 <g id="meT"><circle class="pulse" r="18" fill="var(--gold)" opacity=".28"/><circle r="10" fill="var(--gold)" stroke="#fff" stroke-width="3"/><circle r="3.5" fill="#fff"/></g>
 </svg></div>
@@ -269,6 +283,7 @@ footer p{max-width:90ch}
 <li>Bacaan yang tetap: takbir di Hajar Aswad, doa sapu jagat antara Rukun Yamani dan Hajar Aswad, serta takbir dan tahlil di Shafa dan Marwah.</li>
 <li>Tiap putaran menampilkan tiga doa pilihan dari Al-Qur'an dan hadits, satu untuk tiap bagian putaran. Semuanya saran, bukan kewajiban. Doa per putaran di buku manasik atau doa dengan bahasa sendiri juga sah.</li>
 <li>Bacakan dengan suara pelan agar tidak mengganggu jamaah lain.</li>
+<li>Tombol "Dengarkan" membacakan teks Arab dengan suara bawaan ponsel. Itu suara mesin, bukan qari, jadi tajwid dan panjang pendeknya bisa kurang tepat. Pakai sebagai bantuan pelafalan, dan pakai earphone di masjid.</li>
 </ul></div>
 </div></section>
 
@@ -386,7 +401,8 @@ function readS(p){
 function showRead(o,id){
   if(id===lastId)return;lastId=id;
   $('rPh').textContent=o.ph;$('rT').textContent=o.t;$('rHow').textContent=o.how;
-  $('rBody').innerHTML=o.p.map(x=>`<div class="du"><p class="ar" lang="ar" dir="rtl">${x.ar}</p><p class="lat">${x.lat}</p><p class="mean">${x.id}</p></div>`).join('');
+  hearStop();
+  $('rBody').innerHTML=o.p.map(x=>`<div class="du"><p class="ar" lang="ar" dir="rtl">${x.ar}</p><button type="button" class="hear" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h3l5-4v14l-5-4H3zM14 6.5a4.5 4.5 0 0 1 0 7M15.5 4a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dengarkan</span></button><p class="lat">${x.lat}</p><p class="mean">${x.id}</p></div>`).join('');
   $('rSrc').textContent=o.src?'Sumber: '+o.src:'';
 }
 
@@ -488,6 +504,26 @@ addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)
   if((S.mode!=='tawaf'&&S.mode!=='sai')||e.target.tagName==='SUMMARY')return;
   if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('bPlay').click()}});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h in TT)mode(h)});
+
+/* ---------- Dengarkan bacaan (suara bawaan ponsel) ---------- */
+const SY=window.speechSynthesis||null;let hearBtn=null;
+function arVoice(){try{const v=SY.getVoices().filter(x=>/^ar\b/i.test(x.lang));return v.find(x=>/SA/i.test(x.lang))||v[0]||null}catch(e){return null}}
+try{SY&&SY.getVoices();SY&&SY.addEventListener&&SY.addEventListener('voiceschanged',()=>{})}catch(e){}
+function hearOff(){if(hearBtn){hearBtn.setAttribute('aria-pressed','false');hearBtn.querySelector('span').textContent='Dengarkan';hearBtn=null}}
+function hearStop(){try{SY&&SY.cancel()}catch(e){}hearOff()}
+function hearNote(b,t){let n=b.nextElementSibling;if(!n||!n.classList.contains('hearNote')){n=document.createElement('p');n.className='hearNote';b.after(n)}n.textContent=t}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hear');if(!b)return;
+  if(b===hearBtn){hearStop();return}
+  hearStop();
+  if(!SY||typeof SpeechSynthesisUtterance==='undefined'){hearNote(b,'Suara tidak tersedia di peramban ini.');return}
+  const v=arVoice();
+  if(!v&&SY.getVoices().length){hearNote(b,'Suara bahasa Arab belum terpasang di ponsel ini. Di iPhone: Pengaturan, Aksesibilitas, Konten Lisan, Suara, lalu unduh suara Arab.');return}
+  if(S.mode==='tawaf'||S.mode==='sai'){S.play=false;render()}
+  const u=new SpeechSynthesisUtterance(b.previousElementSibling.textContent);u.lang=v?v.lang:'ar-SA';if(v)u.voice=v;u.rate=.8;
+  u.onend=u.onerror=()=>{if(hearBtn===b)hearOff()};
+  hearBtn=b;b.setAttribute('aria-pressed','true');b.querySelector('span').textContent='Hentikan';
+  try{SY.speak(u)}catch(err){hearOff();hearNote(b,'Suara tidak bisa diputar.')}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hearStop()});
 
 /* ---------- Hitung di lokasi ---------- */
 const KA={lat:21.422487,lon:39.826206},HA=105;
@@ -619,7 +655,8 @@ function renderLoc(){
   const o=locRead(),id=o.t+o.ph+(o.p.length);
   say($('lw1').textContent+'. '+o.t);
   if(id===locId)return;locId=id;
-  $('lRead').innerHTML=`<p class="ph"></p><h2></h2><p class="how"></p>`+o.p.map(x=>`<div class="du"><p class="ar" lang="ar" dir="rtl">${x.ar}</p><p class="lat">${x.lat}</p><p class="mean">${x.id}</p></div>`).join('')+`<p class="src"></p>`;
+  hearStop();
+  $('lRead').innerHTML=`<p class="ph"></p><h2></h2><p class="how"></p>`+o.p.map(x=>`<div class="du"><p class="ar" lang="ar" dir="rtl">${x.ar}</p><button type="button" class="hear" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h3l5-4v14l-5-4H3zM14 6.5a4.5 4.5 0 0 1 0 7M15.5 4a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dengarkan</span></button><p class="lat">${x.lat}</p><p class="mean">${x.id}</p></div>`).join('')+`<p class="src"></p>`;
   const q=s=>$('lRead').querySelector(s);q('.ph').textContent=o.ph;q('h2').textContent=o.t;q('.how').textContent=o.how;q('.src').textContent=o.src?'Sumber: '+o.src:'';
 }
 setInterval(()=>{
@@ -654,7 +691,7 @@ function start(d){
   if(!(h in TT)&&(app||(top&&location.protocol==='https:')))S.mode='lokasi';
   loadLoc();if(L.on||(top&&location.protocol==='https:'&&S.mode==='lokasi'))startGps();
   if(top&&location.protocol==='https:'&&'serviceWorker' in navigator)try{navigator.serviceWorker.register('sw.js').catch(()=>{});
-    navigator.serviceWorker.ready.then(async()=>{try{const u=document.querySelector('link[rel=stylesheet][href*="fonts.googleapis"]').href,c=await caches.open('tawaf-v7');
+    navigator.serviceWorker.ready.then(async()=>{try{const u=document.querySelector('link[rel=stylesheet][href*="fonts.googleapis"]').href,c=await caches.open('tawaf-v8');
       if(await c.match(u))return;const t=await(await fetch(u)).text();await c.put(u,new Response(t,{headers:{'Content-Type':'text/css'}}));
       await Promise.all([...t.matchAll(/url\((https:[^)]+)\)/g)].map(m=>c.add(m[1]).catch(()=>{})))}catch(e){}})}catch(e){}
   if(top)installHint();
